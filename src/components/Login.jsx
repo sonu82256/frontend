@@ -30,7 +30,7 @@ function Login() {
     setError("");
     try {
       const { data } = await axios.post(
-        "http://localhost:4002/api/v1/user/login",
+        "https://api-wine-beta.vercel.app/api/v1/user/login",
         {
           email: formData.email,
           password: formData.password,
@@ -39,6 +39,8 @@ function Login() {
           withCredentials: true,
         }
       );
+      //https://api-wine-beta.vercel.app/
+      //"http://localhost:4002/api/v1/user/login"
       console.log(data);
       alert(data.message || "Login Succeeded");
       localStorage.setItem("user", JSON.stringify(data.user));
